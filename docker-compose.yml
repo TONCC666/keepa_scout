@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: fastapi-app
+
+    working_dir: /app/candidate_package
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      PYTHONPATH: /app/candidate_package
+
+    volumes:
+      # 代码热更新（等价 --reload）
+      - .:/app
+
+    command: >
+      uvicorn app.main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
